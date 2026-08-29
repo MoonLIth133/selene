@@ -1,0 +1,25 @@
+<svg width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Selene">
+  <defs>
+    <linearGradient id="slnMoon" x1="26" y1="14" x2="70" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#EAF0FF"/>
+      <stop offset="1" stop-color="#7C8CFF"/>
+    </linearGradient>
+    <radialGradient id="slnGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7C8CFF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#7C8CFF" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="slnCrescent">
+      <rect width="96" height="96" fill="black"/>
+      <circle cx="46" cy="48" r="30" fill="white"/>
+      <circle cx="60" cy="42" r="27" fill="black"/>
+    </mask>
+  </defs>
+  <circle cx="48" cy="48" r="46" fill="#0B0E14"/>
+  <circle cx="48" cy="48" r="46" fill="url(#slnGlow)"/>
+  <g mask="url(#slnCrescent)">
+    <rect width="96" height="96" fill="url(#slnMoon)"/>
+  </g>
+  <circle cx="69" cy="68" r="1.7" fill="#EAF0FF"/>
+  <circle cx="30" cy="27" r="1.3" fill="#B9C6FF"/>
+  <circle cx="63" cy="24" r="1.0" fill="#B9C6FF"/>
+</svg>

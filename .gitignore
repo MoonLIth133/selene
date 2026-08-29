@@ -59,3 +59,10 @@ dist
 .dist-lictmp/
 extensions/*/.dist-disabled/
 extensions/*/.dist-lictmp/
+
+# Installed dependencies — never committed (a tracked test fixture under
+# css-language-features is exempt because it is already tracked).
+node_modules/
+
+# Copilot simulation test cache (regenerated locally; was formerly Git LFS).
+extensions/copilot/test/simulation/cache/
