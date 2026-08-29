@@ -1,0 +1,189 @@
+{
+  "name": "selene-agent",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "0.0.1",
+  "publisher": "moonlith",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.135.0"
+  },
+  "categories": [
+    "AI",
+    "Chat"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": false,
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "enabledApiProposals": [],
+  "main": "./out/extension",
+  "activationEvents": [
+    "onView:selene.agentView"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "selene-agent",
+          "title": "%container.title%",
+          "icon": "$(sparkle)"
+        }
+      ]
+    },
+    "views": {
+      "selene-agent": [
+        {
+          "id": "selene.agentView",
+          "name": "%view.agent.name%",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "selene.agent.newSession",
+        "title": "%cmd.newSession%",
+        "category": "%category%",
+        "icon": "$(add)"
+      },
+      {
+        "command": "selene.agent.stop",
+        "title": "%cmd.stop%",
+        "category": "%category%",
+        "icon": "$(stop-circle)"
+      },
+      {
+        "command": "selene.agent.configureProvider",
+        "title": "%cmd.configureProvider%",
+        "category": "%category%",
+        "icon": "$(add)"
+      },
+      {
+        "command": "selene.agent.selectProvider",
+        "title": "%cmd.selectProvider%",
+        "category": "%category%",
+        "icon": "$(server-environment)"
+      },
+      {
+        "command": "selene.agent.removeProvider",
+        "title": "%cmd.removeProvider%",
+        "category": "%category%"
+      },
+      {
+        "command": "selene.agent.openSettings",
+        "title": "%cmd.openSettings%",
+        "category": "%category%",
+        "icon": "$(gear)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "selene.agent.newSession",
+          "group": "navigation@1",
+          "when": "view == selene.agentView"
+        },
+        {
+          "command": "selene.agent.selectProvider",
+          "group": "navigation@2",
+          "when": "view == selene.agentView"
+        },
+        {
+          "command": "selene.agent.openSettings",
+          "group": "navigation@3",
+          "when": "view == selene.agentView"
+        },
+        {
+          "command": "selene.agent.stop",
+          "group": "1_run@1",
+          "when": "view == selene.agentView"
+        },
+        {
+          "command": "selene.agent.configureProvider",
+          "group": "1_run@2",
+          "when": "view == selene.agentView"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "%category%",
+      "properties": {
+        "selene.agent.grokPath": {
+          "type": "string",
+          "default": "grok",
+          "description": "%config.grokPath%",
+          "scope": "machine"
+        },
+        "selene.agent.providers": {
+          "type": "array",
+          "default": [],
+          "description": "%config.providers%",
+          "scope": "application",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "baseUrl",
+              "model"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "%config.providers.id%"
+              },
+              "label": {
+                "type": "string",
+                "description": "%config.providers.label%"
+              },
+              "baseUrl": {
+                "type": "string",
+                "description": "%config.providers.baseUrl%"
+              },
+              "model": {
+                "type": "string",
+                "description": "%config.providers.model%"
+              },
+              "contextWindow": {
+                "type": "number",
+                "description": "%config.providers.contextWindow%"
+              },
+              "apiBackend": {
+                "type": "string",
+                "enum": [
+                  "chat_completions",
+                  "responses",
+                  "messages"
+                ],
+                "default": "chat_completions",
+                "description": "%config.providers.apiBackend%"
+              }
+            }
+          }
+        },
+        "selene.agent.activeProvider": {
+          "type": "string",
+          "default": "",
+          "description": "%config.activeProvider%",
+          "scope": "application"
+        },
+        "selene.agent.autoApprove": {
+          "type": "boolean",
+          "default": false,
+          "description": "%config.autoApprove%",
+          "scope": "application"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "npx gulp compile-extension:selene-agent",
+    "watch": "npx gulp watch-extension:selene-agent"
+  },
+  "devDependencies": {
+    "@types/node": "24.x"
+  }
+}

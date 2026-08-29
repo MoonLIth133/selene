@@ -1,0 +1,34 @@
+{
+  "name": "theme-selene",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "categories": [
+    "Themes"
+  ],
+  "version": "1.0.0",
+  "publisher": "moonlith",
+  "license": "MIT",
+  "engines": {
+    "vscode": "*"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "Selene Dark",
+        "label": "%seleneDarkThemeLabel%",
+        "uiTheme": "vs-dark",
+        "path": "./themes/selene-dark.json"
+      },
+      {
+        "id": "Selene Light",
+        "label": "%seleneLightThemeLabel%",
+        "uiTheme": "vs",
+        "path": "./themes/selene-light.json"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MoonLIth133/selene.git"
+  }
+}

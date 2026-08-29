@@ -1,0 +1,23 @@
+{
+  "displayName": "Selene Agent",
+  "description": "Built-in, model-agnostic coding agent for Selene. Bring your own OpenAI-compatible endpoint, API key, and model.",
+  "category": "Selene Agent",
+  "container.title": "Selene",
+  "view.agent.name": "Agent",
+  "cmd.newSession": "New Agent Session",
+  "cmd.stop": "Stop Agent",
+  "cmd.configureProvider": "Add Provider…",
+  "cmd.selectProvider": "Select Active Provider",
+  "cmd.removeProvider": "Remove Provider…",
+  "cmd.openSettings": "Open Agent Settings",
+  "config.grokPath": "Path to the grok agent binary. Use an absolute path, or leave as \"grok\" to resolve it from the system PATH.",
+  "config.providers": "Model provider profiles. Each profile targets any OpenAI-compatible endpoint (base URL + model). API keys are never stored here — they are kept in the OS secret store and injected at launch.",
+  "config.providers.id": "Stable identifier for the provider (used as the grok model id).",
+  "config.providers.label": "Human-readable name shown in the model picker.",
+  "config.providers.baseUrl": "OpenAI-compatible endpoint, e.g. https://api.openai.com/v1 or http://localhost:11434/v1.",
+  "config.providers.model": "Model identifier sent to the API, e.g. gpt-4o-mini.",
+  "config.providers.contextWindow": "Context window size in tokens, used for auto-compaction.",
+  "config.providers.apiBackend": "Request format: chat_completions (OpenAI, default), responses (OpenAI Responses), or messages (Anthropic).",
+  "config.activeProvider": "The id of the provider profile currently used for new agent sessions.",
+  "config.autoApprove": "When enabled, the agent runs tools and edits without asking for approval. Leave off to review each action."
+}
