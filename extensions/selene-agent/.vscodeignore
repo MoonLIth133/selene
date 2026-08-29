@@ -1,5 +1,7 @@
 .vscode/**
 src/**
+preview/**
+scripts/**
 tsconfig*.json
 **/*.tsbuildinfo
 esbuild*.mts

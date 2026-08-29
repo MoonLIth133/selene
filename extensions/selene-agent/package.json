@@ -181,7 +181,10 @@
   },
   "scripts": {
     "compile": "npx gulp compile-extension:selene-agent",
-    "watch": "npx gulp watch-extension:selene-agent"
+    "watch": "npx gulp watch-extension:selene-agent",
+    "typecheck": "node scripts/typecheck.cjs",
+    "smoke": "node scripts/smoke.cjs",
+    "preview": "node preview/serve.cjs"
   },
   "devDependencies": {
     "@types/node": "24.x"

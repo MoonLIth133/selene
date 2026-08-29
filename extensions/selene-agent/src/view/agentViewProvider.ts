@@ -167,18 +167,27 @@ export class AgentViewProvider implements vscode.WebviewViewProvider {
 			</head>
 			<body>
 				<header class="toolbar">
-					<div class="provider" id="provider">No provider</div>
+					<div class="brand">
+							<span class="brand-mark" aria-hidden="true"></span>
+							<span class="brand-text">
+								<span class="brand-name">Selene</span>
+								<span class="provider" id="provider">No provider</span>
+							</span>
+						</div>
 					<div class="toolbar-actions">
-						<button id="new-session" class="icon-button" title="New session">New</button>
-						<button id="stop" class="icon-button" title="Stop">Stop</button>
-						<button id="settings" class="icon-button" title="Settings">Settings</button>
+						<button id="new-session" class="icon-button" type="button"></button>
+						<button id="stop" class="icon-button danger" type="button"></button>
+						<button id="settings" class="icon-button" type="button"></button>
 					</div>
 				</header>
-				<main id="messages" class="messages"></main>
-				<footer class="composer">
-					<textarea id="input" rows="1" placeholder="Ask Selene to build, edit, or run…"></textarea>
-					<button id="send" class="send-button" title="Send">Send</button>
-				</footer>
+				<main id="messages" class="messages" role="log" aria-live="polite" aria-label="Conversation"></main>
+				<footer>
+						<div class="composer">
+					<textarea id="input" rows="1" aria-label="Message Selene" placeholder="Ask Selene to build, edit, or run…"></textarea>
+					<button id="send" class="send-button" type="button"></button>
+				</div>
+						<div class="composer-hint">Enter to send · Shift + Enter for a new line</div>
+					</footer>
 				<script nonce="${nonce}" src="${scriptUri}"></script>
 			</body>
 			</html>`;

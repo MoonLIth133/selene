@@ -66,3 +66,6 @@ node_modules/
 
 # Copilot simulation test cache (regenerated locally; was formerly Git LFS).
 extensions/copilot/test/simulation/cache/
+
+# Internal Selene planning notes — working doc, not part of the shipped source.
+/SELENE_PLAN.md
